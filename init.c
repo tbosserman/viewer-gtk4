@@ -118,7 +118,7 @@ init(viewer_app_t *app, char *ui_file, char *geometry)
 
     gtk_init();
     if (ui_file)
-	app->ui = gtk_builder_new_from_file("Viewer-gtk4.ui");
+	app->ui = gtk_builder_new_from_file(ui_file);
     else
 	app->ui = load_ui();
 
@@ -159,7 +159,7 @@ init(viewer_app_t *app, char *ui_file, char *geometry)
     app->app = gtk_application_new("com.bossermate.viewer", 
 	G_APPLICATION_DEFAULT_FLAGS);
     g_object_connect(G_OBJECT(app->app), "signal::activate",
-	activate, NULL);
+	activate, NULL, NULL);
     error = NULL;
     g_application_register(G_APPLICATION(app->app), NULL, &error);
     if (error)

@@ -76,6 +76,24 @@ process_args(viewer_app_t *app, int argc, char *argv[])
     return(geometry);
 }
 
+/********************             ERROUT             ********************/
+void
+errout(char *fmt, ...)
+{
+    va_list	ap;
+    char	temp[256];
+
+    sprintf(temp, "%s: ", progname);
+    va_start(ap, fmt);
+    vsprintf(temp+strlen(temp), fmt, ap);
+    va_end(ap);
+    if (errno)
+	perror(temp);
+    else
+	fprintf(stderr, "%s\n", temp);
+    exit(3);
+}
+
 /********************              MAIN              ********************/
 int
 main(int argc, char *argv[])
@@ -93,6 +111,11 @@ main(int argc, char *argv[])
 	exit(1);
     }
     geometry = process_args(app, argc, argv);
+    if (ui_file)
+    {
+	if (access(ui_file, R_OK) < 0)
+	    errout("unable to access UI file %s", ui_file);
+    }
     init(app, ui_file, geometry);
     app->done = false;
     show_file(app, 0);
